@@ -161,7 +161,7 @@ The full interactive version — with the scoring function, complete results tab
 
 ```bash
 # Clone repository
-git clone https://github.com/YOUR_GITHUB_USERNAME/TailGuard.git
+git clone https://github.com/S-G-mathematics/TailGuard.git
 cd TailGuard
 
 # Set up virtual environment
@@ -225,7 +225,7 @@ TailGuard/
   year = {2026},
   publisher = {GitHub},
   journal = {GitHub repository},
-  howpublished = {\url{https://github.com/YOUR_GITHUB_USERNAME/TailGuard}}
+  howpublished = {\url{https://github.com/S-G-mathematics/TailGuard}}
 }
 ```
 
