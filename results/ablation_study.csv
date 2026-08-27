@@ -1,0 +1,5 @@
+Variant,Mean Latency (ms),P99 Tail Latency (ms),Throughput (j/s),Deadline Miss Rate (%)
+Full TailGuard,3.54,5.95,490.4,0.1%
+No Network Penalty,4.56,11.03,144.0,70.7%
+No Queue Estimator,3.54,5.95,490.4,0.1%
+No Memory Check,3.54,5.95,490.4,0.1%

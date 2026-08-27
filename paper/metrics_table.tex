@@ -1,0 +1,47 @@
+\begin{table*}[t]
+\centering
+\caption{Performance Evaluation Summary Across Workload Scenarios (Mean $\pm$ Std Dev over 20 Runs)}
+\label{tab:evaluation_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Scenario} & \textbf{Scheduler} & \textbf{Mean Lat. (ms)} & \textbf{P95 Lat. (ms)} & \textbf{P99 Lat. (ms)} & \textbf{Throughput (j/s)} & \textbf{Miss Rate (\%)} & \textbf{CPU Util. (\%)} \\
+\midrule
+\multirow{4}{*}{HFT Financial} & Global FCFS & 3.49 $\pm$ 0.03 & 5.75 & 5.95 $\pm$ 0.01 & 502.1 $\pm$ 9.2 & 0.0\% & 7.8\% \\
+ & Global Round Robin & 5.17 $\pm$ 0.05 & 7.81 & 8.01 $\pm$ 0.01 & 300.6 $\pm$ 7.9 & 40.2\% & 7.8\% \\
+ & Global Least Loaded & 5.17 $\pm$ 0.05 & 7.81 & 8.01 $\pm$ 0.01 & 300.3 $\pm$ 7.4 & 40.2\% & 7.8\% \\
+ & \textbf{TailGuard} & \textbf{3.49 $\pm$ 0.03} & 5.75 & \textbf{5.95 $\pm$ 0.01} & 502.1 $\pm$ 9.2 & 0.0\% & 7.8\% \\
+\midrule
+\multirow{4}{*}{Heavy ML Compute} & Global FCFS & 732.60 $\pm$ 90.63 & 1656.27 & 2192.56 $\pm$ 302.02 & 24.1 $\pm$ 2.1 & 16.4\% & 63.7\% \\
+ & Global Round Robin & 716.02 $\pm$ 96.49 & 1536.85 & 2067.77 $\pm$ 369.57 & 25.9 $\pm$ 2.5 & 14.0\% & 64.3\% \\
+ & Global Least Loaded & 444.36 $\pm$ 16.24 & 886.45 & 1633.70 $\pm$ 239.79 & 25.4 $\pm$ 1.0 & 12.9\% & 57.4\% \\
+ & \textbf{TailGuard} & \textbf{662.83 $\pm$ 78.71} & 1521.98 & \textbf{2007.63 $\pm$ 286.31} & 25.7 $\pm$ 2.3 & 15.2\% & 64.1\% \\
+\midrule
+\multirow{4}{*}{Network Constrained} & Global FCFS & 3.49 $\pm$ 0.03 & 5.75 & 5.95 $\pm$ 0.01 & 502.1 $\pm$ 9.2 & 0.0\% & 7.8\% \\
+ & Global Round Robin & 4.23 $\pm$ 0.05 & 6.68 & 6.98 $\pm$ 0.03 & 264.1 $\pm$ 6.6 & 47.4\% & 7.8\% \\
+ & Global Least Loaded & 4.30 $\pm$ 0.04 & 6.72 & 7.00 $\pm$ 0.02 & 295.5 $\pm$ 7.4 & 41.2\% & 7.8\% \\
+ & \textbf{TailGuard} & \textbf{3.50 $\pm$ 0.03} & 5.76 & \textbf{5.97 $\pm$ 0.01} & 501.9 $\pm$ 9.2 & 0.1\% & 7.8\% \\
+\midrule
+\multirow{4}{*}{Heterogeneous Cloud} & Global FCFS & 44.81 $\pm$ 1.14 & 78.90 & 93.02 $\pm$ 6.36 & 179.9 $\pm$ 6.0 & 1.1\% & 34.3\% \\
+ & Global Round Robin & 44.99 $\pm$ 0.78 & 78.85 & 82.92 $\pm$ 1.79 & 181.7 $\pm$ 6.6 & 0.1\% & 34.3\% \\
+ & Global Least Loaded & 45.15 $\pm$ 0.80 & 78.84 & 82.94 $\pm$ 0.93 & 181.5 $\pm$ 6.5 & 0.2\% & 34.3\% \\
+ & \textbf{TailGuard} & \textbf{44.48 $\pm$ 0.80} & 78.61 & \textbf{82.51 $\pm$ 0.50} & 181.7 $\pm$ 6.6 & 0.1\% & 34.3\% \\
+\midrule
+\multirow{4}{*}{Real Spark Trace} & Global FCFS & 276.44 & 552.95 & 804.68 & 21.8 & 18.5\% & 29.8\% \\
+ & Global Round Robin & 270.11 & 531.52 & 674.65 & 24.1 & 14.3\% & 29.8\% \\
+ & Global Least Loaded & 239.43 & 426.11 & 505.65 & 25.1 & 14.4\% & 29.8\% \\
+ & \textbf{TailGuard} & \textbf{283.02} & 556.49 & \textbf{757.04} & 24.2 & 14.7\% & 29.8\% \\
+\midrule
+\multirow{4}{*}{Real OpenStack Trace} & Global FCFS & 43.94 & 76.95 & 79.80 & 59.8 & 0.3\% & 11.5\% \\
+ & Global Round Robin & 45.68 & 79.44 & 82.71 & 60.0 & 0.0\% & 11.6\% \\
+ & Global Least Loaded & 45.69 & 79.57 & 82.92 & 60.0 & 0.0\% & 11.5\% \\
+ & \textbf{TailGuard} & \textbf{44.89} & 78.95 & \textbf{82.42} & 60.0 & 0.0\% & 11.5\% \\
+\midrule
+\multirow{4}{*}{Mixed Financial} & Global FCFS & 29.99 $\pm$ 0.89 & 57.58 & 76.34 $\pm$ 6.70 & 376.0 $\pm$ 7.3 & 6.6\% & 45.7\% \\
+ & Global Round Robin & 28.88 $\pm$ 0.67 & 50.89 & 57.15 $\pm$ 3.52 & 388.5 $\pm$ 6.7 & 3.5\% & 45.6\% \\
+ & Global Least Loaded & 28.95 $\pm$ 0.63 & 50.86 & 58.53 $\pm$ 5.27 & 387.1 $\pm$ 6.2 & 3.8\% & 45.7\% \\
+ & \textbf{TailGuard} & \textbf{27.57 $\pm$ 0.63} & 50.20 & \textbf{55.90 $\pm$ 3.23} & 394.8 $\pm$ 6.7 & 1.9\% & 45.7\% \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
