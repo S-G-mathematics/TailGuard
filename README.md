@@ -1,4 +1,4 @@
-# TailGuard — A Tail-Latency Optimized Distributed Scheduler
+# TailGuard — Network-Aware Distributed Scheduling
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -6,6 +6,10 @@
 [![Discrete Event Simulator](https://img.shields.io/badge/Engine-SimPy%20%2B%20NetworkX-informational.svg)](distributed_scheduler)
 
 > A discrete-event simulator that bridges **OS-level CPU/memory scheduling** with **network-aware distributed placement** — evaluated on synthetic stress workloads *and* real Apache Spark / OpenStack production traces.
+
+**Start here:** [Research preprint](paper/latency_aware_scheduling.pdf) · [Reproduce experiments](REPRODUCIBILITY.md) · [Architecture](docs/architecture.md) · [Evaluation methodology](docs/experiments.md)
+
+The central experiment measures how execution-normalized network costs affect scheduling under deadlines. In the reported HFT scenario, p99 latency is 5.95 ms versus 8.01 ms for round robin; global FCFS ties TailGuard. Removing the network penalty in the ablation increases the deadline miss rate from 0.1% to 70.7%.
 
 <p align="center">
   <img src="media/tailguard_dashboard_walkthrough.gif" alt="TailGuard interactive dashboard walkthrough" width="850">
@@ -85,7 +89,7 @@ All numbers are mean ± std across **20 random seeds** per scenario, from `resul
 | **Mixed Financial** | Global Least Loaded | 28.95 ms | 58.53 ms | 387.1 j/s | 3.82% |
 | **Mixed Financial** | **TailGuard** | **27.57 ms** | **55.90 ms** | **394.8 j/s** | **1.93%** |
 
-On the bursty, deadline-sensitive workloads TailGuard is built for, it holds sub-6ms p99 tail latency while every network-blind baseline collapses past 40% missed deadlines under the same load.
+On the HFT and network-constrained synthetic scenarios, TailGuard reports sub-6 ms p99 latency and fewer missed deadlines than round robin. In the HFT scenario it ties global FCFS; on batch workloads, least-loaded scheduling can outperform it. These are simulation and trace-replay results, not production deployment measurements.
 
 <details>
 <summary><strong>Full 7-scenario × 4-scheduler results table</strong> (click to expand)</summary>
