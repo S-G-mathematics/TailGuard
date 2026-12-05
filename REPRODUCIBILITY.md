@@ -1,6 +1,6 @@
 # TailGuard Environment & Research Reproducibility Guide
 
-This document details environment requirements, software dependencies, and step-by-step instructions to reproduce all empirical benchmark results, tables, and figures in the paper.
+This guide documents the intended benchmark reproduction workflow, software dependencies, and saved artifacts. The commands have not been rerun as part of this documentation review.
 
 ---
 
@@ -16,7 +16,7 @@ This document details environment requirements, software dependencies, and step-
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/your-username/TailGuard.git
+git clone https://github.com/S-G-mathematics/TailGuard.git
 cd TailGuard
 
 # 2. Create isolated virtual environment
@@ -29,10 +29,10 @@ venv\Scripts\activate
 source venv/bin/activate
 
 # 3. Install required packages
-pip install -r requirements.txt
+pip install simpy networkx numpy pandas matplotlib pytest
 ```
 
-### Required Packages (`requirements.txt`)
+### Dependency versions recorded in the project documentation
 - `simpy>=4.1.0` (Discrete event engine)
 - `networkx>=3.0` (Graph topology modeler)
 - `numpy>=1.24.0` (Stochastic distributions & matrix stats)
@@ -94,4 +94,4 @@ pdflatex -interaction=nonstopmode latency_aware_scheduling.tex
 
 ## 7. Deterministic Random Seeds
 
-All stochastic workload generators use fixed random seeds (`seed=1...20`) via `np.random.RandomState` to guarantee identical numerical outputs across different host platforms.
+All stochastic workload generators use fixed random seeds (`seed=1...20`) via `np.random.RandomState` to support repeatable comparisons. Exact cross-platform numerical equivalence has not been independently established; record the Python and dependency versions used for each run.
