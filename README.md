@@ -2,7 +2,7 @@
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Paper PDF](https://img.shields.io/badge/Paper-IEEE%20Preprint-red.svg)](paper/latency_aware_scheduling.pdf)
+[![Paper PDF](https://img.shields.io/badge/Paper-Research%20Manuscript-red.svg)](paper/latency_aware_scheduling.pdf)
 [![Discrete Event Simulator](https://img.shields.io/badge/Engine-SimPy%20%2B%20NetworkX-informational.svg)](distributed_scheduler)
 
 > A discrete-event simulator that bridges **OS-level CPU/memory scheduling** with **network-aware distributed placement** — evaluated on synthetic stress workloads *and* real Apache Spark / OpenStack production traces.
@@ -74,7 +74,7 @@ where $T_{\text{net}}$ is the sum of link propagation, queuing, and transmission
 
 ## Results
 
-All numbers are mean ± std across **20 random seeds** per scenario, from `results/summary_metrics.json`, produced by `python -m distributed_scheduler.experiments.run_all`.
+The tables report means across **20 random seeds** per scenario, from `results/summary_metrics.json`, produced by `python -m distributed_scheduler.experiments.run_all`.
 
 ### Latency-critical & mixed workloads
 
@@ -195,7 +195,7 @@ TailGuard/
 ├── CITATION.cff                        # Citation metadata
 ├── paper/
 │   ├── latency_aware_scheduling.tex    # LaTeX paper source
-│   ├── latency_aware_scheduling.pdf    # Compiled IEEE research preprint
+│   ├── latency_aware_scheduling.pdf    # Research manuscript (PDF)
 │   └── references.bib                  # BibTeX citations
 ├── docs/
 │   ├── architecture.md                 # System architecture specification
