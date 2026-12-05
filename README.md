@@ -1,15 +1,25 @@
 # TailGuard — Network-Aware Distributed Scheduling
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Paper PDF](https://img.shields.io/badge/Paper-Research%20Manuscript-red.svg)](paper/latency_aware_scheduling.pdf)
 [![Discrete Event Simulator](https://img.shields.io/badge/Engine-SimPy%20%2B%20NetworkX-informational.svg)](distributed_scheduler)
 
 > A discrete-event simulator that bridges **OS-level CPU/memory scheduling** with **network-aware distributed placement** — evaluated on synthetic stress workloads *and* real Apache Spark / OpenStack production traces.
 
-**Start here:** [Research preprint](paper/latency_aware_scheduling.pdf) · [Reproduce experiments](REPRODUCIBILITY.md) · [Architecture](docs/architecture.md) · [Evaluation methodology](docs/experiments.md)
+**Start here:** [Research manuscript](paper/latency_aware_scheduling.pdf) · [Reproduce experiments](REPRODUCIBILITY.md) · [Architecture](docs/architecture.md) · [Evaluation methodology](docs/experiments.md)
 
-The central experiment measures how execution-normalized network costs affect scheduling under deadlines. In the reported HFT scenario, p99 latency is 5.95 ms versus 8.01 ms for round robin; global FCFS ties TailGuard. Removing the network penalty in the ablation increases the deadline miss rate from 0.1% to 70.7%.
+## Experimental highlights
+
+| Workload / comparison | Saved result |
+| --- | --- |
+| Synthetic HFT, TailGuard vs round robin | p99 latency: 5.95 vs 8.01 ms |
+| Synthetic HFT, TailGuard vs FCFS | Tied at the reported precision |
+| Network-penalty ablation | Deadline misses: 0.1% with full policy vs 70.7% without the penalty |
+| Batch and Spark workloads | Least-loaded scheduling can achieve lower mean latency |
+
+Results cover seven simulated scenarios, four policies and 20 seeds per scenario, including replay workloads derived from Spark and OpenStack logs. These are simulation results rather than measurements from a deployed distributed scheduler.
+
+[Raw benchmark summary](results/summary_metrics.json) · [Ablation data](results/ablation_study.csv) · [Plots](plots/)
 
 <p align="center">
   <img src="media/tailguard_dashboard_walkthrough.gif" alt="TailGuard interactive dashboard walkthrough" width="850">
@@ -237,4 +247,4 @@ TailGuard/
 
 ## License
 
-Distributed under the MIT License.
+The existing project documentation identifies MIT as the intended license. A standalone license file should be confirmed and added by the rights holder before relying on that grant.
